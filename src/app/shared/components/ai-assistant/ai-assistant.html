@@ -1,0 +1,33 @@
+<header class="page-head">
+    <div>
+        <div class="eyebrow">Conhecimento sob demanda</div>
+        <h1>Assistente DevMind</h1>
+        <p>Tire dúvidas sobre sistemas, repositórios, arquitetura e documentação.</p>
+    </div><img class="head-art" src="assets/illustrations/assistant-bot.svg" alt="Robô assistente">
+</header>
+<section class="panel assistant-panel">
+    <div class="assistant-top">
+        <div class="assistant-symbol"><img src="assets/icons/bot.svg" alt=""></div>
+        <div>
+            <h1>Pergunte ao DevMind</h1>
+            <p>Faça uma pergunta e receba respostas com base no conhecimento dos sistemas cadastrados.</p>
+        </div>
+    </div>
+    <div class="assistant-body">
+        <form id="ask-form" [formGroup]="form" (ngSubmit)="ask()"><label class="question-label" for="question">O que você gostaria de saber?</label>
+            <div class="question-row"><input id="question" formControlName="question"
+                    placeholder="Ex.: Qual time é responsável pelo sistema de pagamentos?"><button
+                    class="btn btn-primary" type="submit" [disabled]="form.invalid || loading()"><img src="assets/icons/send.svg" alt="">{{ loading() ? 'Enviando...' : 'Enviar pergunta' }}</button></div>
+            <div class="helper-note">Dica: seja específico para obter respostas mais úteis.</div>
+        </form>
+        <div class="response" aria-live="polite">
+            <div class="response-head"><img src="assets/icons/brain.svg" alt="">Resposta do assistente</div>
+            @if (error(); as message) {
+            <div class="feedback failure" role="alert">{{ message }}</div>
+            }
+            <div class="response-content" id="answer">{{ loading() ? 'Consultando o assistente...' : answer() }}</div>
+        </div>
+        <div class="assistant-actions"><button class="btn btn-outline" id="clear" type="button" (click)="clear()" [disabled]="loading()"><img
+                    src="assets/icons/refresh.svg" alt="">Limpar conversa</button></div>
+    </div>
+</section>

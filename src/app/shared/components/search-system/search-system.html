@@ -1,0 +1,78 @@
+<header class="page-head">
+    <div>
+        <div class="eyebrow">Catálogo técnico</div>
+        <h1>Explorar sistemas</h1>
+        <p>Encontre rapidamente repositórios, responsáveis e documentações.</p>
+    </div><img class="head-art" src="assets/illustrations/devmind-orbit.svg" alt="Ilustração de busca">
+</header>
+<section class="panel">
+    <form class="filters" id="search-form" [formGroup]="filterForm" (ngSubmit)="search()" (reset)="clear()">
+        <div class="field"><label for="filter-name">Nome do sistema</label><input id="filter-name"
+                formControlName="name" placeholder="Buscar por nome..."></div>
+        <div class="field"><label for="filter-team">Time responsável</label><input id="filter-team"
+                formControlName="team" placeholder="Buscar por time..."></div>
+        <div class="filter-actions"><button class="btn btn-primary" type="submit"><img
+                    src="assets/icons/search.svg" alt="">Pesquisar</button><button class="btn btn-outline"
+                type="reset">Limpar</button><a class="btn btn-green" routerLink="/new-system">+ Novo sistema</a></div>
+    </form>
+    @if (error(); as message) {
+    <div class="feedback failure" role="alert">{{ message }}</div>
+    }
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Sistema</th>
+                    <th>Repositório</th>
+                    <th>Time responsável</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                    <th>Documentação</th>
+                    <th>Arquivo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="systems">
+                @for (system of systems(); track system.id ?? system.name) {
+                <tr>
+                    <td><span class="system-name"><i class="system-dot"></i>{{ system.name }}</span></td>
+                    <td><a class="table-link" [href]="system.repositoryUrl" target="_blank" rel="noopener">GitHub ↗</a></td>
+                    <td>{{ system.team }}</td>
+                    <td>@if (system.type) {<span class="tag">{{ typeLabel(system.type) }}</span>} @else {—}</td>
+                    <td>{{ system.description || '—' }}</td>
+                    <td>
+                        @if (system.docsUrls.length) {
+                        <a class="table-link" [href]="system.docsUrls[0]" target="_blank" rel="noopener"
+                            [title]="system.docsUrls.length + ' documentação(ões)'">Abrir ↗</a>
+                        } @else {—}
+                    </td>
+                    <td>
+                        @if (system.filePath) {
+                        <img class="file-icon" src="assets/icons/file.svg" alt="Arquivo" [title]="system.filePath">
+                        } @else {—}
+                    </td>
+                    <td><button class="icon-btn delete" type="button" aria-label="Excluir" (click)="delete(system)"
+                            [disabled]="deletingId() === system.id"><img src="assets/icons/trash.svg" alt=""></button></td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="8" class="empty">{{ loading() ? 'Carregando sistemas...' : 'Nenhum sistema encontrado.' }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="table-footer"><span id="result-count">{{ summary() }}</span>
+        @if (page(); as p) {
+        @if (p.totalPages > 1) {
+        <div class="pagination"><button type="button" aria-label="Anterior" [disabled]="p.first || loading()"
+                (click)="goTo(p.number - 1)">‹</button>
+            @for (n of pages(); track n) {
+            <button type="button" [class.active]="n === p.number" [disabled]="loading()" (click)="goTo(n)">{{ n + 1 }}</button>
+            }
+            <button type="button" aria-label="Próxima" [disabled]="p.last || loading()" (click)="goTo(p.number + 1)">›</button>
+        </div>
+        }
+        }
+    </div>
+</section>

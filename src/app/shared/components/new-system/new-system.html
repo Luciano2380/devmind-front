@@ -1,0 +1,101 @@
+<header class="page-head">
+    <div>
+        <div class="eyebrow">Base de conhecimento</div>
+        <h1>Cadastrar sistema</h1>
+        <p>Centralize as informações técnicas e facilite o acesso do seu time.</p>
+    </div><img class="head-art" src="assets/illustrations/devmind-orbit.svg" alt="Ilustração de tecnologia">
+</header>
+<section class="panel">
+    <form id="system-form" [formGroup]="systemForm" (ngSubmit)="save()">
+        <div class="form-grid">
+            <div class="field"><label for="name">Nome do sistema <span class="required">*</span></label>
+                <input id="name" formControlName="name" name="name" placeholder="Ex.: Plataforma de pagamentos"
+                    required>
+                @if (systemForm.controls.name.invalid && systemForm.controls.name.touched) {
+                <small class="error">
+                    @if (systemForm.controls.name.hasError('required')) {
+                    O nome é obrigatório.
+                    } @else if (systemForm.controls.name.hasError('minlength')) {
+                    O nome deve ter pelo menos 3 caracteres.
+                    }
+                </small>
+                }
+
+            </div>
+            <div class="field"><label for="repo">Link do repositório <span class="required">*</span></label><input
+                    id="repo" formControlName="repo" name="repo" type="url"
+                    placeholder="https://github.com/organizacao/projeto" required>
+
+                @if (systemForm.controls.repo.invalid && systemForm.controls.repo.touched) {
+                <small class="error">
+                    @if (systemForm.controls.repo.hasError('required')) {
+                        O link do repositório é obrigatório.
+                    }
+                </small>
+                }
+            </div> 
+            <div class="field"><label for="team">Time responsável <span class="required">*</span></label><input
+                    id="team" name="team" formControlName="team" placeholder="Ex.: Squad Plataforma" required>
+                @if (systemForm.controls.team.invalid && systemForm.controls.team.touched) {
+                <small class="error">
+                    @if (systemForm.controls.team.hasError('required')) {
+                         O time é obrigatório.
+                    } @else if (systemForm.controls.team.hasError('minlength')) {
+                         O time deve ter pelo menos 3 caracteres.
+                    }
+                </small>
+                }
+            </div>
+            <div class="field"><label for="type">Tipo de sistema <span class="required">*</span></label>
+                <select id="type" formControlName="type" name="type">
+                    <option [ngValue]="null" disabled selected>Selecione uma categoria</option>
+                    @for (option of systemOptions; track option){
+                      <option [ngValue]="option.value">{{option.label}}</option>
+                    }
+                </select>
+                @if (systemForm.controls.type.invalid && systemForm.controls.type.touched) {
+                <small class="error">
+                    @if (systemForm.controls.type.hasError('required')) {
+                         O Tipo do sistema é obrigatório.
+                    }
+                </small>
+                }
+
+
+            </div>
+            <div class="field"><label for="docs">Links das documentações</label><input id="docs" formControlName="docs"
+                    name="docs" type="url" placeholder="https://docs.empresa.com/sistema"><span class="hint">Informe os
+                    links desejados,
+                    separados por vírgula(,)</span></div>
+            <div class="field"><label for="description">Descrição</label><textarea id="description"
+                    formControlName="description" name="description"
+                    placeholder="Resuma o propósito, principais funcionalidades e contexto do sistema..."></textarea>
+            </div>
+            <div class="field full"><label for="file">Arquivos de apoio <span
+                        class="hint">(opcional)</span></label><label class="dropzone" for="file"><img
+                        src="assets/icons/upload.svg" alt=""><strong>Arraste um arquivo ou clique para
+                        selecionar</strong>
+                    <div class="hint">PDF, DOC, DOCX, TXT ou ZIP</div>
+                    @if (docFile?.(); as file) {
+                    <div class="file-chip" (click)="$event.stopPropagation()">
+                        <span class="file-icon"><img src="assets/icons/file.svg" alt=""><span class="file-ext">{{ fileExtension() }}</span></span>
+                        <span class="file-name" [title]="file.name">{{ file.name }}</span>
+                        <button type="button" class="file-remove" aria-label="Remover arquivo" title="Remover arquivo"
+                            (click)="removeFile($event)"><img src="assets/icons/trash.svg" alt=""></button>
+                    </div>
+                    }<input #fileInput id="file" (change)="onFileSelected($event)"
+                        name="file" type="file" accept=".pdf,.doc,.docx,.txt,.zip">
+                </label>
+                
+            
+            </div>
+        </div>
+        @if (feedback(); as fb) {
+        <div class="feedback" [class.success]="fb.type === 'success'" [class.failure]="fb.type === 'error'"
+            role="status">{{ fb.message }}</div>
+        }
+        <div class="actions"><button class="btn btn-outline" type="button" (click)="resetForm()"
+                [disabled]="saving()">Cancelar</button><button class="btn btn-primary" type="submit"
+                [disabled]="saving()">{{ saving() ? 'Salvando...' : 'Salvar sistema' }}</button></div>
+    </form>
+</section>

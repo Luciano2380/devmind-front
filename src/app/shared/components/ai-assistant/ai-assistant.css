@@ -1,0 +1,144 @@
+:host {
+  display: block;
+}
+
+.assistant-panel {
+    padding: 0;
+    overflow: hidden
+}
+
+.assistant-top {
+    padding: 30px 32px 22px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    border-bottom: 1px solid var(--line)
+}
+
+.assistant-symbol {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: #eef2ff;
+    display: grid;
+    place-items: center
+}
+
+.assistant-symbol img {
+    width: 29px;
+    height: 29px;
+    filter: invert(29%) sepia(90%) saturate(2500%) hue-rotate(220deg)
+}
+
+.assistant-top h1 {
+    margin: 0 0 7px;
+    font-size: 23px
+}
+
+.assistant-top p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5
+}
+
+.assistant-body {
+    padding: 28px 32px 32px
+}
+
+.question-label {
+    font-size: 13px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 10px
+}
+
+.question-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch
+}
+
+.question-row input {
+    height: 52px;
+    flex: 1
+}
+
+.question-row .btn {
+    min-width: 115px
+}
+
+.response {
+    margin-top: 24px;
+    background: linear-gradient(110deg, #f1efff, #f7f4ff);
+    border: 1px solid #e9e4ff;
+    border-radius: 13px;
+    padding: 21px 23px;
+    min-height: 170px
+}
+
+.response-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    margin-bottom: 13px;
+    color: #333b77
+}
+
+.response-head img {
+    width: 22px;
+    height: 22px;
+    filter: invert(26%) sepia(60%) saturate(1600%) hue-rotate(215deg)
+}
+
+.response-content {
+    color: #47516f;
+    line-height: 1.7;
+    white-space: pre-wrap
+}
+
+.response-content:empty:before {
+    content: "A resposta do assistente aparecerá aqui após o envio da sua pergunta.";
+    color: #929ab0
+}
+
+.assistant-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px
+}
+
+.helper-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px
+}
+
+@media(max-width:600px) {
+    .assistant-top {
+        padding: 22px 18px
+    }
+
+    .assistant-body {
+        padding: 20px 18px
+    }
+
+    .question-row {
+        flex-direction: column
+    }
+
+    .question-row .btn {
+        width: 100%
+    }
+}
+.feedback {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    margin-bottom: 13px
+}
+
+.feedback.failure {
+    color: var(--red);
+    background: color-mix(in srgb, var(--red) 10%, transparent)
+}
