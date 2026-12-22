@@ -16,12 +16,19 @@ Centralizar o conhecimento sobre os sistemas da organização (repositório, tim
 - **Explorar sistemas** (`/search-system`): lista paginada com filtro por nome e por time, links para repositório e documentação, e exclusão de sistemas.
 - **Cadastrar sistema** (`/new-system`): registra um sistema com nome, repositório, time, tipo (`MOBILE`, `WEB` ou `BACK`), descrição, links de documentação e um arquivo opcional.
 
+## Arquitetura
+
+Visão geral do front e do back (`devmind-back`): a SPA chama a API em `/api`, e o backend usa Redis (cache da busca), MongoDB Atlas Local (sistemas e vetores), o diretório de uploads e o Ollama (LLM e embeddings).
+
+![Arquitetura do DevMind: front Angular e back Spring Boot](docs/devmind-front-back-Arquitetura.png)
+
 ## Estrutura do projeto
 
 Os componentes seguem o padrão `app-<nome>`, sem sufixo `.component` (ex.: `ai-assistant.ts`, classe `AiAssistant`); as páginas-rota ficam em `shared/components/`, junto com os componentes de layout.
 
 ```text
 devmind-front/
+├── docs/                       # diagrama de arquitetura
 ├── public/assets/
 │   ├── icons/                  # ícones SVG (colorizados via CSS)
 │   └── illustrations/          # ilustrações SVG
